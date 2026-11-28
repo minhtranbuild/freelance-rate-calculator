@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Freelance Rate &amp; Quote Calculator | Freelance Rate, Quote &amp; Profit Kit</title>
+  <meta name="description" content="Calculate your real after-tax hourly rate, break-even floor, and 3-tier client quote in 30 seconds. 100% browser-based, no signup or tracking." />
+  <style>
+    :root { --bg:#f5f4ef; --surface:#fff; --border:#e4e4e7; --text:#18181b; --muted:#52525b; --primary:#1d4ed8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .hero { background:#18181b; color:#fff; padding:26px 20px; text-align:center; }
+    .hero h1 { margin:0 0 8px; font-family:Georgia,"Times New Roman",serif; font-size:28px; }
+    .hero p { margin:0 auto; max-width:640px; color:#d4d4d8; font-size:14.5px; }
+    .wrap { max-width:1040px; margin:22px auto; padding:0 16px 48px; }
+    .top-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px; }
+    .presets { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .btn-pill { border:1px solid #d4d4d8; background:#fff; color:#27272a; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .btn-pill:hover { background:#f4f4f5; }
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media(max-width:860px){ .kpis,.grid{ grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px; box-shadow:0 4px 16px rgba(24,24,27,.04); }
+    .kpi { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px; }
+    .kpi.hi { background:#18181b; color:#fff; border-color:#18181b; }
+    .kpi-l { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; opacity:.75; }
+    .kpi-v { font-size:25px; font-weight:800; margin-top:4px; font-variant-numeric:tabular-nums; }
+    .kpi-s { font-size:11.5px; opacity:.75; margin-top:3px; }
+    .fg { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    @media(max-width:560px){ .fg{ grid-template-columns:1fr; } }
+    label { display:block; font-size:12px; font-weight:600; color:#3f3f46; margin-bottom:4px; }
+    input, select { width:100%; padding:8px 10px; border:1px solid #d4d4d8; border-radius:7px; font-size:13.5px; background:#fff; }
+    .tiers { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px; }
+    @media(max-width:640px){ .tiers{ grid-template-columns:1fr; } }
+    .tier { border:1px solid var(--border); border-radius:9px; padding:14px; background:#fafaf9; }
+    .tier.rec { background:#eff6ff; border-color:#93c5fd; }
+    .tier-p { font-size:20px; font-weight:800; margin:6px 0 4px; font-variant-numeric:tabular-nums; }
+    .actions-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+    .btn { border:1px solid #d4d4d8; background:#fff; color:#18181b; padding:9px 14px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn-dark { background:#18181b; color:#fff; border-color:#18181b; }
+    .btn-link { background:#eff6ff; color:#1d4ed8; border-color:#bfdbfe; }
+    details { margin-top:14px; font-size:13px; color:#3f3f46; background:#fafaf9; border:1px solid var(--border); border-radius:8px; padding:10px 14px; }
+    summary { font-weight:700; cursor:pointer; }
+    .cta-box { margin-top:22px; background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:22px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; align-items:center; }
+    @media(max-width:860px){ .cta-box{ grid-template-columns:1fr; } }
+    .compare { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0 16px; }
+    .compare th, .compare td { text-align:left; padding:7px 8px; border-bottom:1px solid #f4f4f5; }
+    .cta-btn { background:#18181b; color:#fff; text-decoration:none; padding:11px 20px; border-radius:8px; font-weight:700; font-size:14px; display:inline-block; }
+    .footer { text-align:center; margin-top:26px; font-size:12.5px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Free Freelance Rate &amp; Quote Calculator</h1>
+    <p>Factor in income taxes, deductible software overhead, payment fees, and unpaid admin hours in 30 seconds.</p>
+  </header>
+
+  <main class="wrap">
+    <div class="top-bar">
+      <div class="presets">
+        <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Quick Presets:</span>
+        <button class="btn-pill" type="button" onclick="applyPreset(1500,100,15,3,10,48,15)">Side Hustle</button>
+        <button class="btn-pill" type="button" onclick="applyPreset(3000,220,25,3,10,48,25)">Full-Time Solo</button>
+        <button class="btn-pill" type="button" onclick="applyPreset(6500,450,28,3,15,46,25)">Senior Consultant</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <label for="cur" style="margin:0;">Currency:</label>
+        <select id="cur" style="width:auto;font-weight:600;">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="AUD">AUD (A$)</option>
+          <option value="CAD">CAD (C$)</option>
+          <option value="VND">VND (₫)</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="kpis">
+      <div class="kpi hi"><div class="kpi-l">Target Hourly Rate</div><div class="kpi-v" id="out-target">$0/hr</div><div class="kpi-s">With profit buffer</div></div>
+      <div class="kpi"><div class="kpi-l">Break-Even Floor</div><div class="kpi-v" id="out-floor">$0/hr</div><div class="kpi-s">Covers net pay + overhead + tax</div></div>
+      <div class="kpi"><div class="kpi-l">Day Rate (8-hr day)</div><div class="kpi-v" id="out-day">$0/day</div><div class="kpi-s">8 × target hourly rate</div></div>
+      <div class="kpi"><div class="kpi-l">Monthly Gross Needed</div><div class="kpi-v" id="out-gross">$0</div><div class="kpi-s" id="out-hrs-yr">1,200 billable hrs/yr</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:17px;">1. Your Numbers (Auto-Saved Locally)</h2>
+        <div class="fg">
+          <div><label for="net">Desired Net Take-Home / Month</label><input id="net" type="number" min="0" /></div>
+          <div><label for="ovh">Monthly Deductible Overhead</label><input id="ovh" type="number" min="0" /></div>
+          <div><label for="tax">Effective Tax Rate (%)</label><input id="tax" type="number" min="0" max="70" /></div>
+          <div><label for="fee">Payment / Platform Fee (%)</label><input id="fee" type="number" min="0" max="40" step="0.5" /></div>
+          <div><label for="buf">Profit / Scope-Creep Buffer (%)</label><input id="buf" type="number" min="0" max="100" /></div>
+          <div><label for="wks">Working Weeks / Year</label><input id="wks" type="number" min="1" max="52" /></div>
+          <div style="grid-column:1/-1;"><label for="hrs">Billable Hrs / Week (typically 20–25h after admin/sales)</label><input id="hrs" type="number" min="1" max="80" /></div>
+        </div>
+
+        <details>
+          <summary>How this math works</summary>
+          <p id="math-explain" style="margin:8px 0 0;"></p>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;font-size:17px;">2. Instant 3-Tier Project Quote</h2>
+        <div><label for="phrs">Estimated Billable Hours for Project</label><input id="phrs" type="number" min="1" /></div>
+        <div class="tiers">
+          <div class="tier"><div style="font-size:11px;font-weight:700;">ESSENTIAL (1.0x)</div><div class="tier-p" id="t1">$0</div><div style="font-size:12px;color:var(--muted);">Core deliverable</div></div>
+          <div class="tier rec"><div style="font-size:11px;font-weight:700;color:var(--primary);">STANDARD (1.35x)</div><div class="tier-p" id="t2">$0</div><div style="font-size:12px;color:var(--muted);">Recommended scope</div></div>
+          <div class="tier"><div style="font-size:11px;font-weight:700;">PRIORITY (1.8x)</div><div class="tier-p" id="t3">$0</div><div style="font-size:12px;color:var(--muted);">Rush + support</div></div>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-dark" type="button" id="btn-copy-quote">Copy 3-Tier Quote</button>
+          <a class="btn btn-link" href="#pro-kit">See Full PDF &amp; Excel Kit ($9) &darr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-box" id="pro-kit">
+      <div>
+        <h3 style="margin:0 0 6px;font-size:19px;font-family:Georgia,serif;">Need to send the PDF invoice &amp; track taxes?</h3>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;">The full <strong>Freelance Rate, Quote &amp; Profit Kit ($9 one-time)</strong> runs offline on your computer with zero monthly subscriptions.</p>
+        <table class="compare">
+          <thead><tr><th>Feature</th><th>Free Page</th><th>$9 Offline Kit</th></tr></thead>
+          <tbody>
+            <tr><td>Rate &amp; 3-Tier Quote Calculator</td><td>Included</td><td>Included + Reality Check</td></tr>
+            <tr><td>PDF Proposal &amp; Invoice Builder (Logo, Saved Clients)</td><td>—</td><td>Included (No Watermark)</td></tr>
+            <tr><td>Cashflow Log, Tax Reserve &amp; 4-Tab Excel Sheet</td><td>—</td><td>Included (.xlsx + HTML)</td></tr>
+          </tbody>
+        </table>
+        <a class="cta-btn" href="https://dopuri.gumroad.com" target="_blank" rel="noopener">Follow on Gumroad ($9 Kit Launching Soon) &rarr;</a>
+      </div>
+      <div style="background:#fafaf9;border:1px solid var(--border);border-radius:10px;padding:16px;font-size:12.5px;">
+        <div style="font-weight:700;margin-bottom:8px;">What you download (ZIP):</div>
+        <ul style="margin:0;padding-left:18px;color:#3f3f46;line-height:1.7;">
+          <li><strong>Offline Web Workspace</strong> (<code>index.html</code>) — custom logo upload, saved client presets, invoice numbering &amp; JSON backup.</li>
+          <li><strong>4-Tab Excel / Google Sheets Workbook</strong> (<code>.xlsx</code>) — live formulas + native Revenue vs. Expense chart.</li>
+          <li><strong>Unlimited clients &amp; invoices</strong> — keep the files forever on your machine.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      100% browser-based • Your numbers stay in your browser • No email or tracking required.
+    </footer>
+  </main>
+
+  <script>
+    const KEY = "freelance_free_calc_v2";
+    const CUR = { USD: "$", EUR: "€", GBP: "£", AUD: "A$", CAD: "C$", VND: "₫" };
+    const fields = ["cur", "net", "ovh", "tax", "fee", "buf", "wks", "hrs", "phrs"];
+    const defaults = { cur: "USD", net: 3000, ovh: 220, tax: 25, fee: 3, buf: 10, wks: 48, hrs: 25, phrs: 24 };
+
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || "{}");
+        return { ...defaults, ...s };
+      } catch { return defaults; }
+    }
+
+    function fmt(n, c) {
+      const sym = CUR[c] || "$";
+      const str = Math.round(n).toLocaleString("en-US");
+      return c === "VND" ? `${str} ${sym}` : `${sym}${str}`;
+    }
+
+    function save() {
+      const data = {};
+      fields.forEach((id) => { data[id] = document.getElementById(id).value; });
+      try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+    }
+
+    window.applyPreset = function (net, ovh, tax, fee, buf, wks, hrs) {
+      document.getElementById("net").value = net;
+      document.getElementById("ovh").value = ovh;
+      document.getElementById("tax").value = tax;
+      document.getElementById("fee").value = fee;
+      document.getElementById("buf").value = buf;
+      document.getElementById("wks").value = wks;
+      document.getElementById("hrs").value = hrs;
+      calc();
+    };
+
+    function calc() {
+      const c = document.getElementById("cur").value;
+      const net = +document.getElementById("net").value || 0;
+      const ovh = +document.getElementById("ovh").value || 0;
+      const tax = Math.min(Math.max(+document.getElementById("tax").value || 0, 0), 80) / 100;
+      const fee = Math.min(Math.max(+document.getElementById("fee").value || 0, 0), 50) / 100;
+      const buf = Math.max(+document.getElementById("buf").value || 0, 0) / 100;
+      const wks = Math.max(+document.getElementById("wks").value || 1, 1);
+      const hrs = Math.max(+document.getElementById("hrs").value || 1, 1);
+      const phrs = Math.max(+document.getElementById("phrs").value || 1, 1);
+
+      const monthlyPreFee = net / (1 - tax) + ovh;
+      const monthlyFloor = monthlyPreFee / (1 - fee);
+      const yrHours = wks * hrs;
+      const floor = (monthlyFloor * 12) / yrHours;
+      const target = floor * (1 + buf);
+      const step = c === "VND" ? 50000 : 10;
+      const roundP = (v) => Math.ceil(v / step) * step;
+      const base = target * phrs;
+
+      const t1 = roundP(base);
+      const t2 = roundP(base * 1.35);
+      const t3 = roundP(base * 1.8);
+
+      document.getElementById("out-target").textContent = fmt(target, c) + "/hr";
+      document.getElementById("out-floor").textContent = fmt(floor, c) + "/hr";
+      document.getElementById("out-day").textContent = fmt(target * 8, c) + "/day";
+      document.getElementById("out-gross").textContent = fmt(monthlyFloor * (1 + buf), c);
+      document.getElementById("out-hrs-yr").textContent = `${yrHours.toLocaleString()} billable hrs/yr`;
+      document.getElementById("t1").textContent = fmt(t1, c);
+      document.getElementById("t2").textContent = fmt(t2, c);
+      document.getElementById("t3").textContent = fmt(t3, c);
+
+      document.getElementById("math-explain").textContent =
+        `Pre-tax net needed (${fmt(net, c)} ÷ ${(1 - tax).toFixed(2)}) + overhead (${fmt(ovh, c)}) ÷ fee factor (${(1 - fee).toFixed(2)}) = ${fmt(monthlyFloor, c)}/mo floor (${fmt(monthlyFloor * 12, c)}/yr ÷ ${yrHours} billable hrs = ${fmt(floor, c)}/hr), plus ${Math.round(buf * 100)}% buffer.`;
+
+      window._lastQuote = `Project Quote Options (${phrs} est. hrs):\n• Essential: ${fmt(t1, c)}\n• Standard (Recommended): ${fmt(t2, c)}\n• Priority: ${fmt(t3, c)}`;
+      save();
+    }
+
+    const init = load();
+    fields.forEach((id) => {
+      const el = document.getElementById(id);
+      el.value = init[id];
+      el.addEventListener(el.tagName === "SELECT" ? "change" : "input", calc);
+    });
+    document.getElementById("btn-copy-quote").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window._lastQuote || "");
+        const btn = document.getElementById("btn-copy-quote");
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = "Copy 3-Tier Quote"; }, 1800);
+      } catch {
+        alert(window._lastQuote || "");
+      }
+    });
+    calc();
+  </script>
+</body>
+</html>
